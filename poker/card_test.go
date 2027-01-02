@@ -10,6 +10,7 @@ func TestCardString(t *testing.T) {
 		{Card{Rank: Ace, Suit: Spades}, "As"},
 		{Card{Rank: 10, Suit: Hearts}, "Th"},
 		{Card{Rank: 2, Suit: Clubs}, "2c"},
+		{Card{Rank: Queen, Suit: Diamonds}, "Qd"},
 	}
 	for _, tt := range tests {
 		if got := tt.card.String(); got != tt.want {

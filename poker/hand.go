@@ -59,6 +59,9 @@ func Evaluate(cards [5]Card) HandRank {
 		}
 	}
 
+	if straight && flush {
+		return StraightFlush
+	}
 	if four {
 		return FourOfAKind
 	}

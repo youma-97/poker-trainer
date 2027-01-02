@@ -58,6 +58,11 @@ func TestEvaluate(t *testing.T) {
 			cards: [5]Card{{Queen, Spades}, {King, Hearts}, {Ace, Clubs}, {2, Diamonds}, {3, Spades}},
 			want:  HighCard,
 		},
+		{
+			name:  "ストレートフラッシュ",
+			cards: [5]Card{{9, Hearts}, {8, Hearts}, {7, Hearts}, {6, Hearts}, {5, Hearts}},
+			want:  StraightFlush,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

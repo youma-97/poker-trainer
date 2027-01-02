@@ -28,7 +28,6 @@ func Evaluate(cards [5]Card) HandRank {
 	flush := true   // 同一スートを確かめる
 	high := Rank(0) // 一番大きい数字。小さい値から始める
 	low := Rank(15) //一番小さい値。大きい値から始める
-	straight := false
 
 	for _, c := range cards {
 		if c.Rank > high {
@@ -38,9 +37,9 @@ func Evaluate(cards [5]Card) HandRank {
 			low = c.Rank
 		}
 	}
-	if (len(counts) == 5 && high-low == 4) || (counts[Ace] == 1 && counts[2] == 1 && counts[3] == 1 && counts[4] == 1 && counts[5] == 1) {
-		straight = true
-	}
+	normal := len(counts) == 5 && high-low == 4
+	wheel := counts[Ace] == 1 && counts[2] == 1 && counts[3] == 1 && counts[4] == 1 && counts[5] == 1
+	straight := normal || wheel
 
 	for _, c := range cards {
 		if c.Suit != cards[0].Suit {

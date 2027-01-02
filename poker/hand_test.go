@@ -28,6 +28,16 @@ func TestEvaluate(t *testing.T) {
 			cards: [5]Card{{Ace, Spades}, {Ace, Hearts}, {Ace, Clubs}, {5, Diamonds}, {2, Spades}},
 			want:  ThreeOfAKind,
 		},
+		{
+			name:  "フルハウス",
+			cards: [5]Card{{Ace, Spades}, {Ace, Hearts}, {Ace, Clubs}, {5, Diamonds}, {5, Spades}},
+			want:  FullHouse,
+		},
+		{
+			name:  "フォーカード",
+			cards: [5]Card{{Ace, Spades}, {Ace, Hearts}, {Ace, Clubs}, {Ace, Diamonds}, {2, Spades}},
+			want:  FourOfAKind,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

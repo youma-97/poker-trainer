@@ -17,18 +17,31 @@ const (
 
 // Evaluate は5枚のカードの役を返す。
 func Evaluate(cards [5]Card) HandRank {
+	// 数字ごとの枚数を数える
 	counts := map[Rank]int{}
 	for _, c := range cards {
 		counts[c.Rank]++
 	}
 
-	pairs := 0      // ペアの組数
-	three := false  // 3枚組があるか
-	four := false   // 4枚組があるか
-	flush := true   // 同一スートを確かめる
-	high := Rank(0) // 一番大きい数字。小さい値から始める
-	low := Rank(15) //一番小さい値。大きい値から始める
+	// 同じ数字の組を調べる
+	pairs := 0
+	three := false
+	four := false
+	for _, n := range counts {
+		if n == 4 {
+			four = true
+		}
+		if n == 3 {
+			three = true
+		}
+		if n == 2 {
+			pairs++
+		}
+	}
 
+	// ストレートかどうかを調べる
+	high := Rank(0)
+	low := Rank(15)
 	for _, c := range cards {
 		if c.Rank > high {
 			high = c.Rank
@@ -41,25 +54,16 @@ func Evaluate(cards [5]Card) HandRank {
 	wheel := counts[Ace] == 1 && counts[2] == 1 && counts[3] == 1 && counts[4] == 1 && counts[5] == 1
 	straight := normal || wheel
 
+	// フラッシュかどうかを調べる
+	flush := true
 	for _, c := range cards {
 		if c.Suit != cards[0].Suit {
 			flush = false
 		}
 	}
 
-	for _, n := range counts {
-		if n == 2 {
-			pairs++
-		}
-		if n == 3 {
-			three = true
-		}
-		if n == 4 {
-			four = true
-		}
-	}
-
-	if straight && flush {
+	// 強い役から順に判定する
+	if flush && straight {
 		return StraightFlush
 	}
 	if four {
@@ -83,5 +87,6 @@ func Evaluate(cards [5]Card) HandRank {
 	if pairs == 1 {
 		return OnePair
 	}
+
 	return HighCard
 }

@@ -43,6 +43,21 @@ func TestEvaluate(t *testing.T) {
 			cards: [5]Card{{Ace, Hearts}, {Jack, Hearts}, {9, Hearts}, {5, Hearts}, {2, Hearts}},
 			want:  Flush,
 		},
+		{
+			name:  "ストレート",
+			cards: [5]Card{{9, Spades}, {8, Hearts}, {7, Clubs}, {6, Diamonds}, {5, Spades}},
+			want:  Straight,
+		},
+		{
+			name:  "ストレート（A-2-3-4-5）",
+			cards: [5]Card{{Ace, Spades}, {2, Hearts}, {3, Clubs}, {4, Diamonds}, {5, Spades}},
+			want:  Straight,
+		},
+		{
+			name:  "Aをまたぐ並びはストレートではない（Q-K-A-2-3）",
+			cards: [5]Card{{Queen, Spades}, {King, Hearts}, {Ace, Clubs}, {2, Diamonds}, {3, Spades}},
+			want:  HighCard,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

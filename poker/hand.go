@@ -24,7 +24,14 @@ func Evaluate(cards [5]Card) HandRank {
 
 	pairs := 0     // ペアの組数
 	three := false // 3枚組があるか
-	four := false
+	four := false  // 4枚組があるか
+	flush := true  // 同一スートを確かめる
+
+	for _, c := range cards {
+		if c.Suit != cards[0].Suit {
+			flush = false
+		}
+	}
 
 	for _, n := range counts {
 		if n == 2 {
@@ -40,15 +47,21 @@ func Evaluate(cards [5]Card) HandRank {
 
 	if four {
 		return FourOfAKind
-	} else if three && pairs == 1 {
-		return FullHouse
-	} else if three {
-		return ThreeOfAKind
-	} else if pairs == 2 {
-		return TwoPair
-	} else if pairs == 1 {
-		return OnePair
-	} else {
-		return HighCard
 	}
+	if three && pairs == 1 {
+		return FullHouse
+	}
+	if flush {
+		return Flush
+	}
+	if three {
+		return ThreeOfAKind
+	}
+	if pairs == 2 {
+		return TwoPair
+	}
+	if pairs == 1 {
+		return OnePair
+	}
+	return HighCard
 }
